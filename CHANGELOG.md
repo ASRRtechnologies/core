@@ -1,5 +1,11 @@
 # ASRR Core Kotlin Package Changelog
 
+## [1.8.0](https://github.com/ASRRtechnologies/core/compare/v1.7.0...v1.8.0) (2026-12-05)
+
+### Features
+
+* **auth:** refresh token in a POST body, logout on the token alone ([b35f8d2](https://github.com/ASRRtechnologies/core/commit/b35f8d2cec6ac1b8e15da4c3a3b3483afcca3720))
+
 ## [1.7.0](https://github.com/ASRRtechnologies/core/compare/v1.7.0%0Dv1.6.0#diff) (2026-10-27)
 
 ### Features
