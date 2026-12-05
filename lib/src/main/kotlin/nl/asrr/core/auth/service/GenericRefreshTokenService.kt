@@ -119,9 +119,15 @@ abstract class GenericRefreshTokenService<T : BasicUser>(
         refreshTokenRepository.deleteAllByUsernameIgnoreCase(username)
     }
 
+    // The token is a credential: it never goes into the message, which reaches logs and responses.
     fun find(token: String): RefreshToken {
         return refreshTokenRepository.findByToken(token)
-            ?: throw NotFoundException("Refresh token '$token' does not exist")
+            ?: throw NotFoundException("Refresh token does not exist")
+    }
+
+    /** Deletes the token if it exists. Holding a refresh token is enough to give it up. */
+    fun revoke(token: String) {
+        refreshTokenRepository.findByToken(token)?.let { refreshTokenRepository.delete(it) }
     }
 
     private fun isExpired(token: RefreshToken): Boolean {

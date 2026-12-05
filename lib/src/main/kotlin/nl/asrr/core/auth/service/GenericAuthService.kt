@@ -2,16 +2,13 @@ package nl.asrr.core.auth.service
 
 import nl.asrr.core.auth.dto.AuthResponse
 import nl.asrr.core.auth.dto.LoginRequest
-import nl.asrr.core.auth.exception.UnexpectedUserException
 import nl.asrr.core.auth.jwt.JwtTokenUtil
 import nl.asrr.core.auth.model.BasicUser
-import nl.asrr.core.exceptions.NotFoundException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
-import org.springframework.security.core.context.SecurityContextHolder
 
 abstract class GenericAuthService<T : BasicUser>(
     private val authenticationManager: AuthenticationManager,
@@ -43,18 +40,12 @@ abstract class GenericAuthService<T : BasicUser>(
         }
     }
 
-    @Suppress("UNCHECKED_CAST")
+    /**
+     * Revokes the refresh token, on the token alone: no signed-in user is needed, so a client whose
+     * access token has run out can still end its session. Unknown tokens are a no-op.
+     */
     open fun logout(refreshToken: String): ResponseEntity<Void> {
-        val authentication = SecurityContextHolder.getContext().authentication
-            ?: return ResponseEntity<Void>(HttpStatus.UNAUTHORIZED)
-        val user = authentication.principal as T
-        try {
-            refreshTokenService.deleteRefreshTokenForUser(user.username, refreshToken)
-        } catch (ex: NotFoundException) {
-            return ResponseEntity<Void>(HttpStatus.NO_CONTENT)
-        } catch (ex: UnexpectedUserException) {
-            return ResponseEntity<Void>(HttpStatus.UNAUTHORIZED)
-        }
+        refreshTokenService.revoke(refreshToken)
         return ResponseEntity<Void>(HttpStatus.NO_CONTENT)
     }
 }
