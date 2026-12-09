@@ -1,5 +1,11 @@
 # ASRR Core Kotlin Package Changelog
 
+## [1.8.1](https://github.com/ASRRtechnologies/core/compare/v1.8.0...v1.8.1) (2026-12-09)
+
+### Bug Fixes
+
+* **gaia:** bound heartbeat connect/read timeouts ([f6f3b36](https://github.com/ASRRtechnologies/core/commit/f6f3b36f07e4854776392881038eaeca3f772d01))
+
 ## [1.8.0](https://github.com/ASRRtechnologies/core/compare/v1.7.0...v1.8.0) (2026-12-05)
 
 ### Features
